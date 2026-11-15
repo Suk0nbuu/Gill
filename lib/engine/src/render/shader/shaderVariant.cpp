@@ -1,4 +1,4 @@
-#include "render/shader/shaderVariant.hpp"
+ #include "render/shader/shaderVariant.hpp"
 #include "render/shader/shader.hpp"
 #include "render/data/bindings.hpp"
 
@@ -34,7 +34,7 @@ namespace {
 
 
 Shader* ShaderVariantCache::GetGenerated(const std::string& vertPath, int genId,const std::string& fragSource, uint32_t features) {
-    Key key{vertPath, "generated:" + std::to_string(genId), features};   // memakai ulang field fragPath
+    Key key{vertPath, "generated:" + std::to_string(genId), features};   // reused fragath field
     auto it = m_cache.find(key);
     if (it != m_cache.end()) return it->second.get();
 
