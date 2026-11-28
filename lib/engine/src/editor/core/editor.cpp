@@ -208,13 +208,9 @@ void Editor::TrySelect(int mx, int my) //it wrote first then Read
         case gill_editor::Type::Bone:
             break;
         case gill_editor::Type::Gizmo:
-
             up_gizmoAdapter->OnMouseDown(mx, my, p_camera->GetViewMatrix(), m_proj,axis);
             break;
         default:
-            std::cerr <<  id <<std::endl;
-            std::cerr << static_cast<uint32_t>(res.type) <<std::endl;
-            std::cerr << res.payload << std::endl;
             break;
     }
 }
