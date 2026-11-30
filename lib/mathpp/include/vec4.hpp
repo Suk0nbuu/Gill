@@ -2,7 +2,7 @@
 #include "vec3.hpp"
 #include "vec2.hpp"
 
-namespace mathpp {
+namespace mpp {
     template <typename T>
     struct vec4 {
         T x, y, z, w;

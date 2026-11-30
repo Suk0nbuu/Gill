@@ -1,7 +1,9 @@
 #pragma once
 #include <string>
-namespace comp {
-    struct NameComponent {
-        std::string name;
-    };
+namespace gill {
+    namespace comp {
+        struct NameComponent {
+            std::string name;
+        };
+    }
 }

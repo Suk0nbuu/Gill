@@ -1,4 +1,5 @@
 #pragma once
-
 #include "shadergraph/graph.hpp"
-ShaderGraph MakeToonGraph();
+namespace gill {
+    ShaderGraph MakeToonGraph();
+}

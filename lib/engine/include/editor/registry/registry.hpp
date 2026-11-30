@@ -5,30 +5,29 @@
 #include "core/system/mesh/mesh.hpp"
 #include "core/system/material/material.hpp"
 #include "core/engine/engineContext.hpp"
-class Scene;
+namespace gill {
+    class Scene;
 
-using Entity = uint32_t;
+    using Entity = uint32_t;
 
-struct TransformData;
+    struct TransformData;
 
-class TransformSystem;
-class Renderer;
-class EditorInputMap;
-class SelectionManager;
-class Hierarchy;
-class Input;
-class ComponentRegistry;
-
-
-struct EditorContext : EngineContext {
-    Input* p_input;
-    TransformData* p_gizmoData;
-    Renderer* p_renderer;
-    EditorInputMap* p_editorInputMap;
-    SelectionManager* p_selectionManager;
-    ComponentRegistry* p_componentRegistry;
-
-};
+    class TransformSystem;
+    class Renderer;
+    class EditorInputMap;
+    class SelectionManager;
+    class Hierarchy;
+    class Input;
+    class ComponentRegistry;
 
 
+    struct EditorContext : EngineContext {
+        Input* p_input;
+        TransformData* p_gizmoData;
+        Renderer* p_renderer;
+        EditorInputMap* p_editorInputMap;
+        SelectionManager* p_selectionManager;
+        ComponentRegistry* p_componentRegistry;
 
+    };
+}

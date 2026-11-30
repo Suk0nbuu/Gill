@@ -33,7 +33,7 @@ private:
     std::unique_ptr<Scene>  up_scene;
     std::unique_ptr<Engine> up_engine;
     std::unique_ptr<Editor> up_editor;
-    mathpp::mat4f m_projection;
+    mpp::mat4f m_projection;
     void UpdateProjection(float aspect);
     bool LoadScene(std::string& error);
     void SaveScene();

@@ -1,6 +1,6 @@
 #pragma once
 #include "constants.hpp"
-namespace mathpp {
+namespace mpp {
     template <typename T>
     T pow(const T& x, const T& n) {
         T ret = x;

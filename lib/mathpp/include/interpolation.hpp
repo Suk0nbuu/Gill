@@ -7,7 +7,7 @@
 
 
 
-namespace mathpp {
+namespace mpp {
 
     template <typename T>
     vec3<T> Lerp( T t, const vec3<T>& v0,  const vec3<T>& v1 ) {

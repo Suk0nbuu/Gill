@@ -26,7 +26,7 @@ bool App::Init(unsigned int width, unsigned int height) {
     m_width = static_cast<float>(actualWidth);
     m_height = static_cast<float>(actualHeight);
     m_aspect = static_cast<float>(width) / static_cast<float>(height);
-    m_projection = mathpp::perspective(45.0f,m_aspect,0.01f,300.0f);
+    m_projection = mpp::perspective(45.0f,m_aspect,0.01f,300.0f);
 
     up_engine = std::make_unique<Engine>(m_projection);
     up_editor = std::make_unique<Editor>();
@@ -101,7 +101,7 @@ bool App::LoadScene(std::string& error) {
 void App::UpdateProjection(float aspect) {
     if (std::abs(aspect - m_aspect) < 1e-4f) return;
     m_aspect = aspect;
-    m_projection = mathpp::perspective(45.0f, m_aspect, 0.01f, 300.0f);
+    m_projection = mpp::perspective(45.0f, m_aspect, 0.01f, 300.0f);
     up_engine->SetProjection(m_projection);
     up_editor->SetProjection(m_projection);
 }

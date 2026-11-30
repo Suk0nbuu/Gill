@@ -5,7 +5,7 @@
 #include "vec4.hpp"
 #include "constants.hpp"
 
-namespace mathpp {
+namespace mpp {
 
     template <typename T>
     T dot(const vec3<T>& a, const vec3<T>& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }

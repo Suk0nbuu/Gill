@@ -1,7 +1,7 @@
 #pragma once
 #include "vec2.hpp"
 
-namespace mathpp {
+namespace mpp {
     template <typename T>
     struct vec3 {
         T x, y, z;

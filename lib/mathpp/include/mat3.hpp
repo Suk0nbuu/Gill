@@ -8,7 +8,7 @@
 
 
 
-namespace mathpp {
+namespace mpp {
     template <typename T>
     struct mat3 {
          vec3<T> col[3];

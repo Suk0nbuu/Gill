@@ -9,7 +9,7 @@
 #include <cmath>
 
 
-namespace mathpp {
+namespace mpp {
     template <typename T>
     mat4<T> rotate(const mat4<T>& a, const vec3<T>& axis, T angle) {
         vec3<T> bnorm = normalize(axis);

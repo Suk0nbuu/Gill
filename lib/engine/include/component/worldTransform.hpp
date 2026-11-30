@@ -1,10 +1,10 @@
 #pragma once
 #include "mathpp.hpp"
-
+namespace gill {
 namespace comp {
     struct WorldTransformComponent {
-        mathpp::mat4f world;
-        mathpp::quatf rotation;
+        mpp::mat4f world;
+        mpp::quatf rotation;
         bool dirty = true;
     };
-}
+}}

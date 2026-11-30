@@ -1,9 +1,11 @@
 #pragma once
 #include <cstdint>
-struct AssetHandle {
-    uint32_t index = UINT32_MAX;
-    uint32_t generation = 0;
+namespace  gill {
+    struct AssetHandle {
+        uint32_t index = UINT32_MAX;
+        uint32_t generation = 0;
 
-    bool operator==(const AssetHandle&) const = default;
-};
+        bool operator==(const AssetHandle&) const = default;
+    };
+}
 

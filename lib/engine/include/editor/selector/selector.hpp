@@ -7,23 +7,24 @@
 #include <cstdint>
 #include "component/mesh.hpp"
 #include "editor/picker/picker.hpp"
+namespace gill {
+    using Entity = uint32_t;
 
-using Entity = uint32_t;
+    class Shader;
+    class Scene;
+    class TransformSystem;
+    class MeshSystem;
 
-class Shader;
-class Scene;
-class TransformSystem;
-class MeshSystem;
-
-class Selector {
+    class Selector {
     public:
-    Selector() = default;
-    void Init();
-    void RenderScene(const Scene* scene,TransformSystem* transformSystem,MeshSystem* meshSystem);
+        Selector() = default;
+        void Init();
+        void RenderScene(const Scene* scene,TransformSystem* transformSystem,MeshSystem* meshSystem);
 
 
-private:
-    void RenderEntityID(const Scene* scene,Entity entity, const comp::MeshComponent& meshComp,TransformSystem* transformSystem,MeshSystem* meshSystem);
-    unsigned int m_width = 0, m_height = 0;
-    std::unique_ptr<Shader> up_selectShader;
-};
+    private:
+        void RenderEntityID(const Scene* scene,Entity entity, const comp::MeshComponent& meshComp,TransformSystem* transformSystem,MeshSystem* meshSystem);
+        unsigned int m_width = 0, m_height = 0;
+        std::unique_ptr<Shader> up_selectShader;
+    };
+}

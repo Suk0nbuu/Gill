@@ -1,7 +1,7 @@
 #pragma once
 #include "vec4.hpp"
 #include "mat3.hpp"
-namespace mathpp {
+namespace mpp {
     template <typename T>
     struct mat4 {
          vec4<T> col[4];

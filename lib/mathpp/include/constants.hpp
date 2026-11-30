@@ -2,7 +2,7 @@
 
 
 
-namespace mathpp {
+namespace mpp {
     template <typename T>
 constexpr T epsilon = T(1e-6);
 

@@ -1,6 +1,7 @@
 #pragma once
-
-enum class EditorMode {
-    ObjectMode,
-    PoseMode
-};
+namespace gill {
+    enum class EditorMode {
+        ObjectMode,
+        PoseMode
+    };
+}

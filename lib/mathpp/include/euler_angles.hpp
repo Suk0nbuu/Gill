@@ -4,7 +4,7 @@
 #include "mat3.hpp"
 #include "vec3.hpp"
 
-namespace mathpp {
+namespace mpp {
     struct EulerAngles {
         mat4f Rx;
         mat4f Ry;

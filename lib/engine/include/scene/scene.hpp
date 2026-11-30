@@ -13,56 +13,54 @@
 #include "component/armature.hpp"
 #include "component/primitive.hpp"
 #include <unordered_set>
+namespace gill {
+    class Scene {
+    public:
 
-class Scene {
-public:
-
-    ~Scene();
-
-
-    Entity CreateEntity();
-    void DestroyEntity(Entity entity);
+        ~Scene();
 
 
-    template <typename T>
-    void InsertComponent(Entity entity,const T& component);
-
-    template <typename T>
-    void RemoveComponent(Entity entity);
-
-    template <typename T>
-    void ForEach(std::function<void(Entity entity, const T& component)> func) const;
-
-    template <typename T>
-    void ForEach(std::function<void(Entity entity, T& component)> func);
+        Entity CreateEntity();
+        void DestroyEntity(Entity entity);
 
 
-    template<typename T>
-   const T* TryGetComponent(Entity entity) const;
+        template <typename T>
+        void InsertComponent(Entity entity,const T& component);
+
+        template <typename T>
+        void RemoveComponent(Entity entity);
+
+        template <typename T>
+        void ForEach(std::function<void(Entity entity, const T& component)> func) const;
+
+        template <typename T>
+        void ForEach(std::function<void(Entity entity, T& component)> func);
 
 
-
-
-
-
-    template<typename T>
-T* TryGetComponent(Entity entity);
-
-    template <typename T>
-    T& GetComponent(Entity entity);
-
-    template<typename T>
-    const T& GetComponent(Entity entity) const;
+        template<typename T>
+       const T* TryGetComponent(Entity entity) const;
 
 
 
 
 
 
+        template<typename T>
+    T* TryGetComponent(Entity entity);
 
-    AssetHandle LoadMesh(Mesh mesh) { return m_meshManager.Load(std::move(mesh)); }
+        template <typename T>
+        T& GetComponent(Entity entity);
+
+        template<typename T>
+        const T& GetComponent(Entity entity) const;
 
 
+
+
+
+
+
+        AssetHandle LoadMesh(Mesh mesh) { return m_meshManager.Load(std::move(mesh)); }
 
 
 
@@ -74,23 +72,25 @@ T* TryGetComponent(Entity entity);
 
 
 
-    std::vector<Entity> GetLivingEntities() const;
 
-    uint32_t GetEntityCount();
+
+        std::vector<Entity> GetLivingEntities() const;
+
+        uint32_t GetEntityCount();
 
 
 
     private:
-    EntityManager m_entityManager;
-    AssetManager<Mesh> m_meshManager;
-    SparseSet<comp::MeshComponent> m_meshes;
-    SparseSet<comp::LightComponent> m_lights;
-    SparseSet<comp::MaterialComponent> m_materials;
-    SparseSet<comp::ArmatureComponent> m_armatures;
-    SparseSet<comp::PrimitiveComponent> m_primitives;
-    SparseSet<comp::NameComponent> m_names;
-    SparseSet<comp::MeshRefComponent> m_meshRefs;
-};
+        EntityManager m_entityManager;
+        AssetManager<Mesh> m_meshManager;
+        SparseSet<comp::MeshComponent> m_meshes;
+        SparseSet<comp::LightComponent> m_lights;
+        SparseSet<comp::MaterialComponent> m_materials;
+        SparseSet<comp::ArmatureComponent> m_armatures;
+        SparseSet<comp::PrimitiveComponent> m_primitives;
+        SparseSet<comp::NameComponent> m_names;
+        SparseSet<comp::MeshRefComponent> m_meshRefs;
+    };
 
 
 
@@ -319,4 +319,4 @@ T* TryGetComponent(Entity entity);
             func(m_materials.GetEntity(it), m_materials[it]);
         }
     }
-
+}

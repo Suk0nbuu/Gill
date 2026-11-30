@@ -1,7 +1,7 @@
 #pragma once
 #include "mat_ops.hpp"
 
-namespace mathpp {
+namespace mpp {
     template <typename T>
     struct quat {
         T w,x,y,z;

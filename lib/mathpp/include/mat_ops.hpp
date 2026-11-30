@@ -5,7 +5,7 @@
 #include "mat4.hpp"
 #include "matrix_transform.hpp"
 
-namespace mathpp {
+namespace mpp {
     template <typename T>
     vec3<T> operator*(const mat3<T>& m, const vec3<T>& v) {
         return vec3<T>(
