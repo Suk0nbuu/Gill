@@ -1,7 +1,8 @@
 #pragma once
 #include "editor/ui/ui.hpp"
+struct ImNodesContext;
 namespace gill {
-    struct ImNodesContext;
+
 
     class ShaderEditor  {
     public:
@@ -15,7 +16,7 @@ namespace gill {
         Material* SelectedMaterial(AssetHandle& handle);
 
         EditorContext m_ctx;
-        ImNodesContext* p_nodesContext = nullptr;
+        ::ImNodesContext* p_nodesContext = nullptr;
         AssetHandle m_lastMaterial;          // which material's graph was drawn last frame (positions are re-applied on change)
         std::string m_error;                 // last compile error, shown in red
         char m_search[64] = {};

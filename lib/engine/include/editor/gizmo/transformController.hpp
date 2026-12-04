@@ -40,13 +40,15 @@ namespace gill {
         mpp::vec3f GetCameraPosition(const mpp::mat4f& view) const ;
         mpp::vec3f GetViewPlaneNormal(const mpp::mat4f& view) const;
         mpp::vec3f GetRotateNormal(const mpp::mat4f& view) const;
+        void CalculateAngle(float mouseX, float mouseY);
         bool ProjectRayOntoAxis(const mpp::vec3f& axisDir, const Ray& ray, float& outT) const;
+        mpp::vec2f ComputePixelCoordinates(const mpp::vec4f& ndc);
         Ray GetMouseRay(const mpp::mat4f& view, const mpp::mat4f& proj, float mouseX, float mouseY) const;;
         bool ContinueTranslate(const mpp::mat4f& view,const mpp::mat4f& proj,float mouseX,float mouseY,float& outT);
         bool ContinueScale(const mpp::mat4f& view,const mpp::mat4f& proj,float mouseX,float mouseY,mpp::vec3f& outValue);
         bool ContinueRotate(const mpp::mat4f& view,const mpp::mat4f& proj,float mouseX,float mouseY,mpp::quatf& outValue);
         bool ContinueTranslateFree(const mpp::mat4f& view, const mpp::mat4f& proj, float mouseX, float mouseY, mpp::vec3f& outDelta);
-
+        void DrawCursor(const TransformMode& mode);
         void RebaseDragStart(const mpp::mat4f& view, const mpp::mat4f& proj, float mouseX, float mouseY) ;
         bool isDragging = false;
         TransformData* p_gizmoData;
@@ -60,7 +62,11 @@ namespace gill {
         float m_scaleStartT;
         std::unordered_map<Entity,TransformSnapshot> um_worldTransforms;
         float m_width, m_height;
+        mpp::vec2f m_pivotPos;// screenSpace
+        mpp::vec2f m_prevVec;
         mpp::vec3f m_transformAxis;
+        float m_totalAngle;
+
         static constexpr float minDenom = 0.01f;
         static constexpr float sensitivity = 0.4f;
     };

@@ -121,15 +121,12 @@ namespace gill {
 
     void Editor::RenderOverlays() {
         if (!up_ui->GetViewportInfo().visible) return;          // no 3D view on screen, skip every pass
-
         up_gridRenderer->Render(p_camera->GetPosition());
-
         if (up_selectionManager->GetActiveSelected().has_value()) {
-            Entity active = up_selectionManager->GetActiveSelected().value();
+
             mpp::vec3f medianPos = ComputeMedianPos();
             if (m_gizmoData.visible) {
                 up_gizmo->Render(p_scene,medianPos,p_camera->GetPosition());
-
                 up_gizmo->DrawOriginMarker(medianPos);
             }
             const mpp::vec2f pos = LocalCursor();

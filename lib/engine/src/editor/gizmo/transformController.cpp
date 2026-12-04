@@ -31,6 +31,14 @@ namespace gill {
         m_transformAxis = GetAxis();
         auto selected = p_selectionManager->GetAllSelected();
         m_pivotStartPos = ComputeMedianPos(selected);
+        m_prevVec = {mouseX,mouseY};
+        m_totalAngle = 0.0f;
+        mpp::vec4f pivot4 = {m_pivotStartPos.x,m_pivotStartPos.y,m_pivotStartPos.z,1};
+        pivot4 = proj * view * pivot4;
+        if (pivot4.w <= 0) return;
+        pivot4 = {pivot4.x/ pivot4.w,pivot4.y/pivot4.w,pivot4.z/pivot4.w,pivot4.w/pivot4.w};
+        m_pivotPos = ComputePixelCoordinates(pivot4);
+
 
         for (auto entity : selected) {
             const auto& worldTransform = p_transformSystem->GetWorldTransform(entity);
@@ -86,6 +94,10 @@ namespace gill {
         x =(mouseX/m_width)*2.0f - 1.0f;
         y = 1.0f - (mouseY/m_height)*2.0f;
     }
+    mpp::vec2f TransformController::ComputePixelCoordinates(const mpp::vec4f& ndc) {
+        return mpp::vec2f{(ndc.x + 1.0f )/2.0f  * m_width  , (1.0f - ndc.y)/ 2.0f * m_height};
+    }
+
 
     bool TransformController::Apply(const mpp::mat4f &view, const mpp::mat4f &proj, float mouseX, float mouseY) {
         switch (p_gizmoData->mode) {
@@ -114,6 +126,7 @@ namespace gill {
             }
             case TransformMode::Rotate: {
                 mpp::quatf deltaQuat;
+                CalculateAngle(mouseX,mouseY);
                 if (!ContinueRotate(view, proj, mouseX, mouseY, deltaQuat)) return false;
 
                 for (auto& [entity, snapshot] : um_worldTransforms) {
@@ -268,22 +281,29 @@ namespace gill {
     }
 
     bool TransformController::ContinueRotate(const mpp::mat4f& view, const mpp::mat4f& proj, float mouseX, float mouseY, mpp::quatf& outDelta) {
-        mpp::vec3f rotateNormal = GetRotateNormal(view);
-        Ray ray = GetMouseRay(view, proj, mouseX, mouseY);
 
-        float t{};
-        if (!IntersectPlane(rotateNormal, m_pivotStartPos, ray, t)) return false;
-        mpp::vec3f hitPoint = ray.origin + ray.direction * t;
-        mpp::vec3f currentRadial = hitPoint - m_pivotStartPos;
 
-        float dotVal = mpp::dot(m_dragStartRadial, currentRadial);
-        mpp::vec3f crossVal = mpp::cross(m_dragStartRadial, currentRadial);
-        float deltaTheta = atan2(mpp::dot(crossVal, rotateNormal), dotVal);
-        float halfAngle = deltaTheta / 2.0f;
+        float halfAngle = m_totalAngle / 2.0f;
         float cosH = cosf(halfAngle);
         float sinH = sinf(halfAngle);
+        mpp::vec3f rotAxis;
+        switch (p_gizmoData->axis) {
+            case TransformAxis::X:
+                rotAxis = {1.0f,0.0f,0.0f};
+                break;
+            case TransformAxis::Y:
+                rotAxis = {0.0f,1.0f,0.0f};
+                break;
+            case TransformAxis::Z:
+                rotAxis = {0.0f,0.0f,1.0f};
+                break;
+            default:
+                mpp::mat4f invView = mpp::inverse(view);
+                rotAxis = -mpp::normalize(mpp::vec3Fromvec4(invView.col[2]));
+                break;
 
-        outDelta = {cosH, rotateNormal.x * sinH, rotateNormal.y * sinH, rotateNormal.z * sinH};
+        }
+        outDelta = {cosH,rotAxis.x * sinH, rotAxis.y * sinH, rotAxis.z * sinH};
         return true;
     }
     bool TransformController::IntersectPlane(const mpp::vec3f& planeNormal, const mpp::vec3f& planePoint,const Ray& ray, float& outT) const {
@@ -416,5 +436,10 @@ namespace gill {
     }
     void TransformController::AddScreenCorrection(const mpp::vec2f& delta) {
         m_screenCorrection += delta;
+    }
+
+    void TransformController::CalculateAngle(float mouseX, float mouseY)  {
+        m_totalAngle += atan2f(m_prevVec.x * mouseY - m_prevVec.y * mouseX , m_prevVec.x * mouseX + m_prevVec.y * mouseY);
+        m_prevVec = {mouseX,mouseY};
     }
 }

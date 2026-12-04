@@ -3,7 +3,7 @@
 
 
 int main() {
-App app;
+gill::App app;
     app.Init(1920, 1080);
     app.Run();
 

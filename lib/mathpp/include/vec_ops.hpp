@@ -41,6 +41,10 @@ namespace mpp {
         T inv_len = T(1) / len;
         return a * inv_len;
     }
+    template <typename T>
+    vec3<T> vec3Fromvec4(const vec4<T>& a) {
+        return vec3<T>(a.x, a.y, a.z);
+    }
 
     template <typename T>
     vec4<T> normalize(const vec4<T>& a) {
