@@ -281,11 +281,6 @@ namespace gill {
     }
 
     bool TransformController::ContinueRotate(const mpp::mat4f& view, const mpp::mat4f& proj, float mouseX, float mouseY, mpp::quatf& outDelta) {
-
-
-        float halfAngle = m_totalAngle / 2.0f;
-        float cosH = cosf(halfAngle);
-        float sinH = sinf(halfAngle);
         mpp::vec3f rotAxis;
         switch (p_gizmoData->axis) {
             case TransformAxis::X:
@@ -299,10 +294,15 @@ namespace gill {
                 break;
             default:
                 mpp::mat4f invView = mpp::inverse(view);
-                rotAxis = -mpp::normalize(mpp::vec3Fromvec4(invView.col[2]));
+                rotAxis = mpp::normalize(mpp::vec3Fromvec4(invView.col[2]));
                 break;
-
         }
+        float dot = mpp::dot(rotAxis, mpp::vec3f{m_pivotStartPos - GetCameraPosition(view)});
+        float halfAngle{};
+        if (dot < 0.0f) halfAngle = -1.0f * m_totalAngle / 2.0f;
+        else { halfAngle = 1.0f * m_totalAngle / 2.0f; }
+        float cosH = cosf(halfAngle);
+        float sinH = sinf(halfAngle);
         outDelta = {cosH,rotAxis.x * sinH, rotAxis.y * sinH, rotAxis.z * sinH};
         return true;
     }
